@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz-Aventura: TIC y Prensa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="screen-start" class="screen active">
+      <h1>Quiz-Aventura: Contenidos digitales, TIC y Prensa</h1>
+      <div class="actions">
+        <button id="btn-start">Iniciar</button>
+        <button id="btn-instructions">Instrucciones</button>
+      </div>
+    </section>
+
+    <section id="screen-level" class="screen">
+      <div class="hud">
+        <div class="hud-left">
+          <span id="level-title"></span>
+        </div>
+        <div class="hud-right">
+          <div class="lives" id="lives"></div>
+          <div class="score">Puntos: <span id="score">0</span>/100</div>
+        </div>
+      </div>
+      <div class="question-wrap">
+        <div id="question-text" class="question-text"></div>
+        <div id="question-area" class="question-area"></div>
+        <div id="feedback" class="feedback"></div>
+      </div>
+      <div class="controls">
+        <button id="btn-submit" class="primary">Responder</button>
+        <button id="btn-next" class="secondary" disabled>Siguiente</button>
+      </div>
+      <div class="progress">
+        <div id="progress-info"></div>
+      </div>
+    </section>
+
+    <section id="screen-level-result" class="screen">
+      <h2>Resultados del nivel</h2>
+      <div class="result-grid">
+        <div>Puntos nivel: <span id="level-points">0</span>/50</div>
+        <div>Errores: <span id="level-errors">0</span></div>
+        <div id="level-bonus"></div>
+        <div id="level-message"></div>
+      </div>
+      <div class="actions">
+        <button id="btn-continue">Continuar</button>
+        <button id="btn-retry-level">Reintentar nivel</button>
+      </div>
+    </section>
+
+    <section id="screen-final" class="screen">
+      <h2>Calificación final</h2>
+      <div class="final-grid">
+        <div>Total de puntos: <span id="final-points">0</span>/100</div>
+        <div>Nivel alcanzado: <span id="final-tier"></span></div>
+        <div id="final-bonus"></div>
+        <div id="final-reco"></div>
+      </div>
+      <div class="actions">
+        <button id="btn-restart">Reintentar</button>
+      </div>
+    </section>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Instrucciones</h3>
+        <ul class="instr">
+          <li>Avanza por 5 niveles, 5 preguntas cada uno.</li>
+          <li>Tienes 3 vidas por nivel. Al perderlas, se reinicia el nivel.</li>
+          <li>Correcta: +10 puntos. Rápido sin leer (&lt;1.5s): −1 punto y −1 vida.</li>
+          <li>Completa un nivel sin fallar: +5 puntos extra.</li>
+          <li>Completa todos los niveles sin fallar: +10 puntos extra.</li>
+        </ul>
+        <button id="btn-close-modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
